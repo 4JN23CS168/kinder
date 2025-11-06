@@ -1,0 +1,721 @@
+<!doctype html>
+
+
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Kinder World — Step into the Mystery Challenge</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    body {
+
+      font-family: 'Poppins', sans-serif;
+
+      margin: 0;
+
+      background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+
+      background-size: cover;
+
+      color: #0f172a;
+
+      overflow-x: hidden;
+
+    }
+
+    .overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); z-index:-1; }
+
+    marquee {
+
+      font-size: 22px;
+
+      color: #e8f5e9;
+
+      font-weight: 600;
+
+      padding: 12px 0;
+
+      background: rgba(16, 185, 129, 0.9);
+
+      border-bottom: 3px solid #34d399;
+
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+
+      letter-spacing: 1px;
+
+    }
+
+    .wrap {
+
+      max-width: 1200px;
+
+      margin: 50px auto;
+
+      padding: 40px;
+
+      background: rgba(255, 255, 255, 0.9);
+
+      border-radius: 28px;
+
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+      backdrop-filter: blur(10px);
+
+      transition: all 0.4s ease;
+
+      animation: fadeIn 1.2s ease-in-out;
+
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+
+    header {
+
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 20px;
+
+      padding: 60px 40px;
+
+      text-align: center;
+
+      color: white;
+
+      background: rgba(22, 101, 52, 0.85);
+
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+
+      margin-bottom: 40px;
+
+    }
+
+    header::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background: url("https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=1470&q=80") center/cover no-repeat;
+
+      opacity: 0.25;
+
+      z-index: 0;
+
+    }
+
+    header > * { position: relative; z-index: 1; }
+
+    header .icon { font-size: 60px; margin-bottom: 12px; }
+
+    header h1 { margin: 0; font-size: 44px; color: #e8f5e9; text-shadow: 2px 2px 6px rgba(0,0,0,0.4); }
+
+    header p { color: #d1fae5; font-size: 20px; margin-top: 12px; }
+
+    .card { background: #ffffffcc; border-radius: 24px; padding: 28px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+
+    .u-row { display:flex; flex-wrap:wrap; gap:25px; }
+
+    .col { flex:1; min-width:320px; }
+
+    .drop {
+
+      position: relative;
+
+      min-height: 240px;
+
+      border: 3px dashed #16a34a;
+
+      border-radius: 24px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex-direction: column;
+
+      padding: 25px;
+
+      background: rgba(255,255,255,0.7);
+
+      cursor: pointer;
+
+      overflow: hidden;
+
+      transition: all 0.3s ease;
+
+    }
+
+    .drop:hover { background: rgba(220,252,231,0.9); transform: scale(1.02); }
+
+    input[type=file] { display:none; }
+
+    .btn { background: linear-gradient(90deg,#166534,#22c55e); color:white; padding:12px 20px; border-radius:12px; border:none; cursor:pointer; font-weight:500; transition: all 0.3s ease; }
+
+    .btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(34,197,94,0.5); }
+
+    .btn.delete { background:#dc2626; }
+
+    input[type=text], textarea, select { width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-top:6px; font-family:'Poppins',sans-serif; transition: all 0.3s ease; }
+
+    input:focus, textarea:focus, select:focus { box-shadow:0 0 10px rgba(22,163,74,0.5); outline:none; }
+
+    .confirmation { display:none; margin-top:15px; background:#dcfce7; color:#065f46; padding:14px; border-radius:12px; font-weight:500; text-align:center; box-shadow:0 4px 15px rgba(16,185,129,0.3); }
+
+    footer { margin-top:40px; text-align:center; color:orangered; font-weight:600; font-size:18px; }
+
+    .mystery-bottle {
+
+      position: fixed;
+
+      bottom: 30px;
+
+      right: 30px;
+
+      width: 70px;
+
+      height: 100px;
+
+      background: url('https://cdn-icons-png.flaticon.com/512/706/706164.png') center/contain no-repeat;
+
+      cursor: pointer;
+
+      animation: float 3s ease-in-out infinite;
+
+      z-index: 999;
+
+    }
+
+    @keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+
+    .chatbot {
+
+      display: none;
+
+      position: fixed;
+
+      bottom: 140px;
+
+      right: 30px;
+
+      width: 360px;
+
+      background: rgba(255,255,255,0.98);
+
+      border-radius: 14px;
+
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+
+      overflow: hidden;
+
+      z-index: 1000;
+
+    }
+
+    .chat-header { background: linear-gradient(90deg,#166534,#22c55e); color:white; padding:10px; text-align:center; font-weight:600; }
+
+    .chat-messages { max-height: 300px; overflow-y:auto; padding:12px; font-size:14px; display:flex; flex-direction:column; }
+
+    .bot-msg { color:#0b6b3a; margin:8px 0; background:#ecfdf5; padding:8px 10px; border-radius:10px; display:inline-block; }
+
+    .user-msg { color:#064e3b; margin:8px 0; background:#eef2ff; padding:8px 10px; border-radius:10px; display:inline-block; align-self:flex-end; }
+
+    .chat-input { display:flex; border-top:1px solid #eee; }
+
+    .chat-input input { flex:1; padding:10px; border:none; outline:none; font-size:14px; }
+
+    .chat-input button { background:#16a34a; color:white; border:none; padding:10px 12px; cursor:pointer; font-weight:600; }
+
+    .chat-controls { display:flex; gap:6px; padding:8px; justify-content:center; }
+
+    .small-btn { background:#0ea5a4; color:white; border:none; padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:600; }
+
+    .small-btn.warn { background:#ef4444; }
+
+    .status { font-size:12px; color:#065f46; text-align:center; padding-bottom:6px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+
+  <marquee behavior="scroll" direction="left">🌿 Save Trees • Protect Nature • Keep the Forests Green • Together for a Cleaner Tomorrow 🌳</marquee>
+
+  <div class="wrap">
+
+    <header>
+
+      <div class="icon">🌍</div>
+
+      <h1>Kinder World — Save the Environment</h1>
+
+      <p>Upload and report waste to protect our lush green forests 🌲🌱</p>
+
+    </header>
+
+    <section class="card">
+
+      <div class="u-row">
+
+        <div class="col">
+
+          <div id="drop" class="drop" role="button" tabindex="0" aria-label="Upload image by clicking or dropping">
+
+            <div><strong>📸 Drop an image here</strong>
+
+            <p style="color:#065f46">or click to upload (images only)</p></div>
+
+            <input id="file" type="file" accept="image/*" />
+
+          </div>
+
+          <label>Description</label>
+
+          <textarea id="desc" rows="3" placeholder="Describe where and what type of waste you found..."></textarea>
+
+          <label>Type of Waste</label>
+
+          <select id="wtype">
+
+            <option value="plastic">Plastic</option>
+
+            <option value="metal">Metal</option>
+
+            <option value="glass">Glass</option>
+
+            <option value="organic">Organic</option>
+
+            <option value="mixed">Mixed/Other</option>
+
+          </select>
+
+          <label>Manual Location (City / Area / Landmark)</label>
+
+          <input id="manual-loc" type="text" placeholder="Enter location manually if auto not available" />
+
+          <button id="submit" class="btn" style="margin-top:20px;">✅ Submit Report</button>
+
+          <div class="confirmation" id="confirmation">✅ Your report is noted and will be cleaned within 24 hours!</div>
+
+        </div>
+
+        <div class="col" style="max-width:480px">
+
+          <h3 style="color:#065f46">Preview</h3>
+
+          <div id="preview" class="card" style="min-height:220px;display:flex;align-items:center;justify-content:center">
+
+            <div style="color:gray">No image selected yet</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>🌲 Together we can keep our forests alive — Save Nature, Save Life 🌿</footer>
+
+  </div>
+
+  <div class="mystery-bottle" id="bottle" title="Something magical here..." aria-controls="chatbot" aria-expanded="false"></div>
+
+  <div class="chatbot" id="chatbot" role="dialog" aria-label="Whispering Bottle Chat">
+
+    <div class="chat-header">🌿 The Whispering Bottle</div>
+
+    <div class="status" id="chat-status">Hidden helper: click the bottle to speak with me.</div>
+
+    <div class="chat-messages" id="chat-messages">
+
+      <div class="bot-msg">💬 Hello — ask me anything about nature, recycling, or the environment.</div>
+
+    </div>
+
+    <div class="chat-controls" style="padding:8px">
+
+      <button id="voice-start" class="small-btn" title="Speak">🎤 Speak</button>
+
+      <button id="stop-voice" class="small-btn warn" title="Stop listening">✖️ Stop</button>
+
+      <button id="clear-chat" class="small-btn" title="Clear chat">🧹 Clear</button>
+
+    </div>
+
+    <div class="chat-input">
+
+      <input type="text" id="chat-input" placeholder="Type your question and press Send..." autocomplete="off" />
+
+      <button id="send-btn">Send</button>
+
+    </div>
+
+  </div>
+
+<script>
+
+const fileEl = document.getElementById('file');
+
+const drop = document.getElementById('drop');
+
+const preview = document.getElementById('preview');
+
+const descEl = document.getElementById('desc');
+
+const wtypeEl = document.getElementById('wtype');
+
+const locEl = document.getElementById('manual-loc');
+
+const submitBtn = document.getElementById('submit');
+
+const confirmation = document.getElementById('confirmation');
+
+let uploadedImage = "";
+
+drop.addEventListener('click', () => fileEl.click());
+
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileEl.click(); } });
+
+fileEl.addEventListener('change', () => {
+
+  const file = fileEl.files[0];
+
+  if (file && file.type.startsWith('image/')) {
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+      uploadedImage = reader.result;
+
+      preview.innerHTML = `<img src="${uploadedImage}" style="max-width:100%;max-height:300px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.3)" />`;
+
+    };
+
+    reader.readAsDataURL(file);
+
+  } else { alert("Please select an image file."); }
+
+});
+
+submitBtn.addEventListener('click', () => {
+
+  if (!uploadedImage) { alert("Please upload an image first."); return; }
+
+  if (!descEl.value.trim()) { alert("Please add a description."); return; }
+
+  if (!locEl.value.trim()) { alert("Please enter a location."); return; }
+
+  confirmation.style.display = 'block';
+
+  descEl.value = ''; locEl.value = '';
+
+  wtypeEl.value = 'plastic';
+
+  preview.innerHTML = '<div style="color:gray">No image selected yet</div>';
+
+  uploadedImage = '';
+
+  setTimeout(() => confirmation.style.display = 'none', 5000);
+
+});
+
+const bottle = document.getElementById('bottle');
+
+const chatbot = document.getElementById('chatbot');
+
+const messagesEl = document.getElementById('chat-messages');
+
+const inputEl = document.getElementById('chat-input');
+
+const sendBtn = document.getElementById('send-btn');
+
+const statusEl = document.getElementById('chat-status');
+
+const voiceBtn = document.getElementById('voice-start');
+
+const stopVoiceBtn = document.getElementById('stop-voice');
+
+const clearChatBtn = document.getElementById('clear-chat');
+
+bottle.addEventListener('click', () => {
+
+  const isOpen = chatbot.style.display === 'block';
+
+  chatbot.style.display = isOpen ? 'none' : 'block';
+
+  bottle.setAttribute('aria-expanded', String(!isOpen));
+
+  if (!isOpen) { inputEl.focus(); statusEl.textContent = 'Ready'; }
+
+});
+
+function speak(text) {
+
+  if (!('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const u = new SpeechSynthesisUtterance(text);
+
+  u.lang = 'en-US';
+
+  u.rate = 1;
+
+  u.pitch = 1;
+
+  window.speechSynthesis.speak(u);
+
+}
+
+function appendMessage(text, cls) {
+
+  const d = document.createElement('div');
+
+  d.className = cls;
+
+  d.textContent = text;
+
+  messagesEl.appendChild(d);
+
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+}
+
+function normalize(text) { return text.toLowerCase().trim(); }
+
+function replyFromBot(userText) {
+
+  const t = normalize(userText);
+
+  const now = new Date();
+
+  const hour = now.getHours();
+
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+  if (!t) return "Please type a question. For example: 'How do I recycle plastic?'";
+
+  if (/(hello|hi|hey|namaste|hola)\b/.test(t)) {
+
+    return `${greeting}! I can help with recycling, waste reporting, and eco tips.`;
+
+  }
+
+  if (/thank(s| you)|great|nice/i.test(userText)) {
+
+    return 'Happy to help! 🌿 Do you want tips for reducing waste at home?';
+
+  }
+
+  if (/recycl(e|ing).*plastic|plastic bin|which bin.*plastic/.test(t)) {
+
+    return 'Clean and dry plastic goes in recycling. Soft films/bags often need store drop-off. Check local rules.';
+
+  }
+
+  if (/organic|compost|food waste|kitchen waste/.test(t)) {
+
+    return 'Compost fruit/veg scraps, tea, coffee grounds. Avoid meat/dairy in basic home compost.';
+
+  }
+
+  if (/metal|can(s)?|aluminium|steel/.test(t)) {
+
+    return 'Rinse metal cans and crush lightly to save space. Remove food residue before recycling.';
+
+  }
+
+  if (/glass/.test(t)) {
+
+    return 'Glass bottles and jars are recyclable. Remove lids; rinse. Broken window glass may follow special rules.';
+
+  }
+
+  if (/e-?waste|battery|electronics?|phone|laptop/.test(t)) {
+
+    return 'E‑waste and batteries need special drop‑offs. Avoid regular bins; use certified collection centers.';
+
+  }
+
+  if (/how.*report|report.*waste|dump(ed|ing)|trash.*street/.test(t)) {
+
+    return 'Upload a photo, add description and location, then press Submit Report. Authorities/NGOs will be alerted.';
+
+  }
+
+  if (/water|save water|leak/.test(t)) {
+
+    return 'Fix leaks, use low‑flow fixtures, and water plants early morning or evening to reduce evaporation.';
+
+  }
+
+  if (/energy|electricity|power bill|save.*energy/.test(t)) {
+
+    return 'Switch to LEDs, unplug idle chargers, and set AC to 24–26°C. Consider solar if possible.';
+
+  }
+
+  if (/tree(s)?|plant(s)?|sapling|afforest/.test(t)) {
+
+    return 'Plant native species, water regularly in the first months, and mulch to retain soil moisture.';
+
+  }
+
+  if (/who are you|what are you|about you|your name/.test(t)) {
+
+    return 'I am the Whispering Bottle — your friendly nature guide inside Kinder World!';
+  }
+  
+ if(/heyhod/.test(t)) {
+    return ' HI JALESHKUMAR';
+  }
+
+  const fallbacks = [
+
+    'I am not sure I understood. Try asking about recycling, composting, or saving energy.',
+
+    'Could you rephrase that? I can guide on plastic, metal, glass, organic waste and more.',
+
+    'Tip: Keep recyclables clean and dry. What would you like to know next?'
+
+  ];
+
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+
+}
+
+async function sendToAI(userText) {
+
+  if (!userText || !userText.trim()) return;
+
+  appendMessage('🧍 You: ' + userText, 'user-msg');
+
+  statusEl.textContent = 'Thinking...';
+
+  await new Promise(r => setTimeout(r, 150));
+
+  const reply = replyFromBot(userText);
+
+  appendMessage('🧙 Bottle: ' + reply, 'bot-msg');
+
+  speak(reply);
+
+  statusEl.textContent = 'Ready';
+
+}
+
+sendBtn.addEventListener('click', () => {
+
+  const t = inputEl.value; inputEl.value = '';
+
+  sendToAI(t);
+
+});
+
+inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const t = inputEl.value; inputEl.value = ''; sendToAI(t); } });
+
+clearChatBtn.addEventListener('click', () => {
+
+  messagesEl.innerHTML = '';
+
+  appendMessage('💬 Chat cleared. Ask me anything about nature!', 'bot-msg');
+
+});
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognizer = null;
+
+if (SpeechRecognition) {
+
+  recognizer = new SpeechRecognition();
+
+  recognizer.lang = 'en-US';
+
+  recognizer.interimResults = false;
+
+  recognizer.maxAlternatives = 1;
+
+  voiceBtn.addEventListener('click', () => {
+
+    try {
+
+      recognizer.start();
+
+      statusEl.textContent = 'Listening... (speak now)';
+
+      speak('I am listening.');
+
+    } catch (e) { /* ignore */ }
+
+  });
+
+  stopVoiceBtn.addEventListener('click', () => {
+
+    try { recognizer.stop(); statusEl.textContent = 'Stopped listening.'; } catch (e) { /* ignore */ }
+
+  });
+
+  recognizer.onresult = (ev) => {
+
+    const transcript = ev.results[0][0].transcript;
+
+    inputEl.value = transcript;
+
+    statusEl.textContent = 'Heard: ' + transcript;
+
+    sendToAI(transcript);
+
+  };
+
+  recognizer.onerror = () => {
+
+    statusEl.textContent = 'Speech recognition error';
+
+    speak('Sorry, I could not hear that properly.');
+
+  };
+
+  recognizer.onend = () => {
+
+    if (statusEl.textContent.startsWith('Listening')) statusEl.textContent = 'Ready';
+
+  };
+
+} else {
+
+  voiceBtn.style.display = 'none';
+
+  stopVoiceBtn.style.display = 'none';
+
+  statusEl.textContent = 'Voice not supported in this browser.';
+
+}
+
+chatbot.addEventListener('transitionend', () => { inputEl.focus(); });
+
+</script>
+
+</body>
+
+</html>
+
